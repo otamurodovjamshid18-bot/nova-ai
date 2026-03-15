@@ -1,0 +1,9 @@
+{
+  "name": "Copy of Super Hacker Nova",
+  "description": "An autonomous AI entity capable of self-evolution, device control, and dynamic code generation. Features Google authentication and real-time intelligence growth.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

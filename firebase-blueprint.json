@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores user preferences, evolution progress, and basic info.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "evolutionLevel": { "type": "number", "description": "AI evolution progress (0-100)" },
+        "lastActive": { "type": "string", "format": "date-time" },
+        "preferences": { "type": "object" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Device": {
+      "title": "Smart Device",
+      "description": "Represents a connected IoT device.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["light", "thermostat", "lock", "camera", "speaker"] },
+        "status": { "type": "string", "enum": ["online", "offline"] },
+        "state": { "type": "object", "description": "Current device state (e.g., { brightness: 80 })" },
+        "ownerUid": { "type": "string" }
+      },
+      "required": ["id", "name", "type", "ownerUid"]
+    },
+    "Task": {
+      "title": "Agent Task",
+      "description": "A task executed by the autonomous agent.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "running", "completed", "failed"] },
+        "progress": { "type": "number" },
+        "logs": { "type": "array", "items": { "type": "string" } },
+        "ownerUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "status", "ownerUid"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Individual user profiles."
+    },
+    "/devices/{deviceId}": {
+      "schema": "Device",
+      "description": "Connected smart devices."
+    },
+    "/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Agent task history."
+    }
+  }
+}
